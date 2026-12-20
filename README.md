@@ -2,6 +2,8 @@
 
 A local, black-and-white console for running and orchestrating CLI agents. Each session is a real PTY with an interactive terminal in the browser.
 
+![The console with demo data: 24 agents in four teams on the floor view, and the selected agent's terminal on the right](docs/screenshot.png)
+
 ## Run
 
 ```
