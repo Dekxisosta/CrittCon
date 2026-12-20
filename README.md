@@ -133,3 +133,7 @@ Uploads are stored in `public/portraits/`.
 ## Config
 
 `PORT` changes the port, and `NIDUS_SHELL` changes the shell (for example `pwsh.exe`).
+
+## Credits
+
+Reading Claude Code's transcripts to show live agent status was inspired by [pixel-agents](https://github.com/pixel-agents-hq/pixel-agents) (MIT) by Pablo De Lucca. No code or art from it is included.
