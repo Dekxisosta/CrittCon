@@ -1,0 +1,12 @@
+{
+  "specialty": "web apps",
+  "tools": "Bash,Read,Edit,Write,Glob,Grep,TaskStop",
+  "allow": ["team", "git status", "git diff", "git log", "git show", "git switch", "git add", "git commit", "git merge", "npm test", "npm run", "ls"],
+  "deny": ["git push", "npm publish"],
+  "members": [
+    { "name": "lead", "role": "manager", "title": "manager", "model": "opus", "color": "#e5c15a" },
+    { "name": "frontend", "title": "frontend developer", "model": "sonnet", "color": "#7fb4e6" },
+    { "name": "backend", "title": "backend developer", "model": "sonnet", "color": "#e08a6a" },
+    { "name": "tests", "title": "test engineer", "model": "haiku", "color": "#9bd07a" }
+  ]
+}
