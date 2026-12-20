@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · agents wiki</title>
+<meta name="description" content="Find what you see, then try the fix.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Troubleshooting</h1>
+<p class="lead">Find what you see, then try the fix.</p>
+<h2>An agent is stuck</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead>
+<tbody>
+<tr><td><code>waiting for you</code></td><td>Open its terminal and answer the question there. It is usually about trusting a folder or allowing a command.</td></tr>
+<tr><td>Always running, but nothing happens</td><td>Open its terminal to see why, then use <span class="ui">interrupt</span>. For a tool other than Claude, try a longer <strong>idle timeout</strong> when you spawn it if it ends too early, or a shorter one if it ends too late.</td></tr>
+<tr><td>A prompt stays in the queue</td><td>The agent is busy or waiting for an answer. Check its terminal.</td></tr>
+<tr><td><code>context not cleared</code></td><td>It is still working. Interrupt it or wait until it is idle.</td></tr>
+<tr><td>Grey, with X eyes</td><td>Its terminal closed. Right-click it and choose <span class="ui">restart</span>.</td></tr>
+</tbody></table></div>
+<h2>A team doesn’t start</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead>
+<tbody>
+<tr><td>“Commit your files first”</td><td>Commit your project’s files, so the team has code to start from.</td></tr>
+<tr><td>“not a git repository”</td><td>Run <code>git init</code> in that folder and commit your files, or choose an empty folder.</td></tr>
+<tr><td>“inside another git repository”</td><td>Choose the main folder of the repository, not a folder inside it.</td></tr>
+<tr><td>The goal shows up as a <code>#</code> comment</td><td>The manager is a plain shell. Choose a manager that runs an AI tool.</td></tr>
+</tbody></table></div>
+<h2>The page doesn’t open</h2>
+<ul>
+<li>Check that <code>npm start</code> is still running, and that the address is <code>http://localhost:4777</code>.</li>
+<li>If another program uses port 4777, choose a different one. In PowerShell:</li>
+</ul>
+<pre><code>$env:PORT = 4800; npm start</code></pre>
+<ul>
+<li>Opening it from another computer or under another name shows <code>forbidden</code>. That is on purpose: the console can run commands on your computer.</li>
+</ul>
+<h2>A tool is crossed out</h2>
+<p>It isn’t installed, or the console can’t find it. Choose it and click <span class="ui">spawn</span> to see the install command. Restart the console afterwards.</p>
+<h2>Where is my data?</h2>
+<p>Everything is in the console’s own folder, and Git ignores these files:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">File</th><th scope="col">Holds</th></tr></thead>
+<tbody>
+<tr><td><code>roster.json</code></td><td>Your agents</td></tr>
+<tr><td><code>workspaces.json</code></td><td>Project folders you added</td></tr>
+<tr><td><code>history.json</code></td><td>Prompts and results</td></tr>
+<tr><td><code>teams-state.json</code></td><td>Goals, tasks and questions</td></tr>
+<tr><td><code>hooks.json</code></td><td>Your hooks</td></tr>
+<tr><td><code>reports/</code></td><td>The secretary’s reports</td></tr>
+<tr><td><code>public/portraits/</code></td><td>Uploaded icons</td></tr>
+</tbody></table></div>
+<p>To back up your setup, stop the console and copy these files, along with <code>accounts.json</code>, <code>crew/</code> and <code>templates/</code> if you have them.</p>
+<h2>Report a problem</h2>
+<p>Open an issue on <a href="https://github.com/Dekxisosta/agents-console/issues">GitHub</a>. Remove private paths, prompts and project names from anything you paste.</p>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

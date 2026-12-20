@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude accounts · agents wiki</title>
+<meta name="description" content="Use several Claude logins side by side, for example one for work and one for yourself.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Claude accounts</h1>
+<p class="lead">Use several Claude logins side by side, for example one for work and one for yourself.</p>
+<h2>Add an account</h2>
+<ol>
+<li>Click <span class="ui">accounts</span> at the top, then <span class="ui">+ add account</span>.</li>
+<li>Name it, such as “work”.</li>
+<li>A terminal opens and starts the sign-in. Finish it in your browser. The terminal then closes by itself.</li>
+</ol>
+<p>The account called <strong>default</strong> is your normal Claude Code login.</p>
+<h2>Choose an account for an agent</h2>
+<ul>
+<li><strong>New agent:</strong> pick it under <strong>claude account</strong> in the spawn dialog.</li>
+<li><strong>Existing agent:</strong> right-click it and change the account at the bottom of its stats. The agent restarts with a fresh context.</li>
+</ul>
+<p>Agents never switch accounts by themselves, even when one reaches its limit.</p>
+<h2>What is separate</h2>
+<p>Each added account has its own Claude Code folder in <code>~/.claude-accounts/&lt;name></code>. Your personal settings, hooks and MCP servers from <code>~/.claude</code> don’t apply there. Claude Code stores the login; the console doesn’t read it.</p>
+<h2>If your plan doesn’t include Claude Code</h2>
+<p>Choose <span class="ui">use API billing</span> to sign in through the Anthropic Console instead. You are then charged for each token you use.</p>
+<h2>Remove an account</h2>
+<p>Click <span class="ui">sign out</span> first, then <span class="ui">remove</span>. Removing only takes it off the list: its folder stays on your computer, along with the login if you didn’t sign out.</p>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

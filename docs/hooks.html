@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooks · agents wiki</title>
+<meta name="description" content="A hook does something automatically: when an event happens to an agent, run an action.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Hooks</h1>
+<p class="lead">A hook does something automatically: when an event happens to an agent, run an action.</p>
+<figure><img src="img/hooks.png" width="860" height="600" alt="The hooks window with a hook that runs tests after each task" loading="lazy"><figcaption>A hook that runs the tests each time an agent finishes.</figcaption></figure>
+<h2>Make a hook</h2>
+<ol>
+<li>Click <span class="ui">hooks</span> at the top.</li>
+<li>Pick a preset, such as <strong>run tests after a task</strong>, or click <span class="ui">+ new hook</span>.</li>
+<li>Choose the event (<strong>when</strong>), the agents (<strong>for</strong>) and the action (<strong>then</strong>).</li>
+<li>Click <span class="ui">save</span>, then <span class="ui">test</span> to run it once with sample data.</li>
+<li>Check <strong>recent runs</strong> for the result and output.</li>
+</ol>
+<div class="note warn"><strong>Test runs are real</strong><br><span class="ui">test</span> uses sample data but really runs the action, so a command runs and a webhook is sent.</div>
+<h2>Events</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Event</th><th scope="col">Happens when</th></tr></thead>
+<tbody>
+<tr><td>agent spawned</td><td>An agent starts</td></tr>
+<tr><td>prompt sent to agent</td><td>An agent gets a prompt</td></tr>
+<tr><td>task complete</td><td>An agent finishes and goes idle</td></tr>
+<tr><td>output line matches regex</td><td>A line in its terminal matches your pattern</td></tr>
+<tr><td>process exited</td><td>Its terminal closes</td></tr>
+<tr><td>pipeline complete</td><td>A pipeline finishes its last step</td></tr>
+<tr><td>secretary has a message for you</td><td>The secretary reports or passes on a question</td></tr>
+</tbody></table></div>
+<h2>Actions</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Action</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td>run shell command</td><td>Runs in the agent’s folder unless you set another. Stops after 2 minutes.</td></tr>
+<tr><td>send prompt to agent</td><td>To the same agent, another one, a team or a project</td></tr>
+<tr><td>POST webhook</td><td>Sends the event as JSON to a URL</td></tr>
+<tr><td>interrupt or restart agent</td><td>For example, interrupt when “rate limit” appears</td></tr>
+<tr><td>write to log</td><td>Adds a line to the console’s log</td></tr>
+</tbody></table></div>
+<h2>Use the event’s data</h2>
+<p>In prompts and log text, use placeholders:</p>
+<pre><code>Review this output from {{agent}} and list problems:
+{{output}}</code></pre>
+<p>Shell commands get the same data as environment variables. In PowerShell:</p>
+<pre><code>Add-Content done.txt "$env:HOOK_AGENT finished: $env:HOOK_PROMPT"</code></pre>
+<h2>Avoid loops</h2>
+<p>A prompt sent by a hook can set off other hooks, up to three levels deep. Raise the <strong>cooldown</strong> if a hook runs too often, and choose one agent or team instead of all agents.</p>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

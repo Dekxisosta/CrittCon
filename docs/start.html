@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · agents wiki</title>
+<meta name="description" content="Install the console, start one agent and send it a prompt.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Getting started</h1>
+<p class="lead">Install the console, start one agent and send it a prompt.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Install <a href="https://nodejs.org">Node.js</a> 18 or newer, and Git.</li>
+<li>Install at least one AI tool and sign in to it, for example Claude Code (<code>claude</code>), Codex (<code>codex</code>), Gemini (<code>gemini</code>) or Copilot (<code>copilot</code>). A plain shell works without any of them.</li>
+</ul>
+<div class="note"><strong>Windows first</strong><br>The console is developed on Windows with PowerShell. It has code for macOS and Linux shells, but it has not been tested there.</div>
+<h2>Install and run</h2>
+<pre><code>git clone https://github.com/Dekxisosta/agents-console.git
+cd agents-console
+npm install
+npm start</code></pre>
+<p>Open <code>http://localhost:4777</code>. Only your own computer can reach it.</p>
+<h2>Start your first agent</h2>
+<ol>
+<li>Click <span class="ui">+ spawn agent</span> at the bottom left.</li>
+<li>Give it a name and a team. Keep the role as <strong>worker</strong>.</li>
+<li>Under <strong>command</strong>, pick the tool, such as <span class="ui">claude</span>. Tools that are not installed are crossed out.</li>
+<li>Set <strong>cwd</strong> to your project folder. This is where the agent works.</li>
+<li>Click <span class="ui">spawn</span>. Its terminal opens on the right.</li>
+</ol>
+<figure><img src="img/spawn.png" width="500" height="556" alt="The spawn agent dialog with name, team, role, command and folder fields" loading="lazy"><figcaption>The spawn dialog. The other fields can stay as they are.</figcaption></figure>
+<div class="note"><strong>The first time in a folder</strong><br>Claude Code asks whether you trust the folder. Answer in the agent's terminal. Until you do, the agent shows <code>waiting for you</code> and your prompts stay in its queue.</div>
+<div class="note warn"><strong>About “skip permissions”</strong><br>The <span class="ui">claude (skip permissions)</span> option lets Claude run any command without asking. Use it only in a folder you can afford to lose, such as a throwaway copy.</div>
+<h2>Send it a prompt</h2>
+<ol>
+<li>Choose the agent in the list under <strong>prompt</strong>, at the bottom right.</li>
+<li>Write what you want done.</li>
+<li>Click <span class="ui">send</span>, or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</li>
+</ol>
+<p>The agent walks to its desk and its screen lights up. When it is done it goes back to the couch, and the log says <code>task complete</code>. You can also click into the terminal and type there directly.</p>
+<h2>Stop and come back later</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the window where you ran <code>npm start</code>. Your agents are saved and start again the next time you run it, with a fresh conversation. Their task history is kept.</p>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

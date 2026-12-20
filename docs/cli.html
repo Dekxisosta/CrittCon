@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The team command · agents wiki</title>
+<meta name="description" content="Agents talk to each other with the team command. It works in any agent’s terminal, so you can use it there too.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>The team command</h1>
+<p class="lead">Agents talk to each other with the <code>team</code> command. It works in any agent’s terminal, so you can use it there too.</p>
+<p>It only works inside the console, because each agent gets its own access token. Agents on a ready-made team already know these commands, and other managers get a short list with their goal.</p>
+<h2>Everyone</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>team whoami</code></td><td>Shows your name, role and team</td></tr>
+<tr><td><code>team members</code></td><td>Lists the team and what each member is doing</td></tr>
+<tr><td><code>team output &lt;name></code></td><td>Shows another agent’s latest output</td></tr>
+<tr><td><code>team ask "&lt;question>"</code></td><td>Asks the manager, the secretary or you, whoever is next in line</td></tr>
+<tr><td><code>team questions</code></td><td>Lists questions waiting for you</td></tr>
+<tr><td><code>team answer &lt;id> "&lt;answer>"</code></td><td>Answers one of them</td></tr>
+</tbody></table></div>
+<h2>Managers</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>team assign &lt;name> "&lt;task>"</code></td><td>Gives a member a task</td></tr>
+<tr><td><code>team wait</code></td><td>Waits for results or questions and prints them</td></tr>
+<tr><td><code>team report "&lt;note>"</code></td><td>Saves a progress note</td></tr>
+<tr><td><code>team done "&lt;summary>"</code></td><td>Finishes the goal</td></tr>
+</tbody></table></div>
+<p>Each new task starts the member with a clear memory. To continue earlier work, give it a ticket name and use <code>--keep</code> the next time:</p>
+<pre><code>team assign api --ticket login "Build the login endpoint"
+team assign api --ticket login --keep "Also limit failed attempts"
+team wait --timeout 540</code></pre>
+<h2>The secretary</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>team digest</code></td><td>Shows team activity since the last report</td></tr>
+<tr><td><code>team publish --file report.md</code></td><td>Publishes a report</td></tr>
+<tr><td><code>team notify "&lt;message>"</code></td><td>Tells you something, and sets off hooks for that event</td></tr>
+<tr><td><code>team ask --for &lt;id> "&lt;question>"</code></td><td>Passes a question on to you. Managers can use it too.</td></tr>
+</tbody></table></div>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

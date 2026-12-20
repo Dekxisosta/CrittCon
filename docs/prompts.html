@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts and pipelines · agents wiki</title>
+<meta name="description" content="Send one prompt to one agent, a team or everyone. Use a pipeline when one agent’s result should go to the next.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Prompts and pipelines</h1>
+<p class="lead">Send one prompt to one agent, a team or everyone. Use a pipeline when one agent’s result should go to the next.</p>
+<h2>Choose who gets it</h2>
+<p>The list under <strong>prompt</strong> has single agents, teams, projects, all idle agents, and all agents. Everyone you choose gets the same text.</p>
+<h2>Send now or queue</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">When to use it</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">send now</span></td><td>The agent is idle, or you want to add something while it works.</td></tr>
+<tr><td><span class="ui">queue until idle</span></td><td>The agent is busy and this is the next task. It is sent when the current one ends.</td></tr>
+</tbody></table></div>
+<p>A number such as <code>q2</code> next to an agent shows how many prompts are waiting. <span class="ui">interrupt</span> stops the chosen agents.</p>
+<h2>Write prompts that work</h2>
+<ul>
+<li>Say what the result should be and how to check it, such as “<code>npm test</code> passes”.</li>
+<li>Name the files or folder. An agent does not see what another agent was told.</li>
+<li>Give two agents different files, or put them in separate worktrees.</li>
+<li>Start an unrelated task with <span class="ui">clear context</span>. Old conversation costs tokens and can mislead the agent.</li>
+</ul>
+<h2>Pipelines</h2>
+<p>A pipeline runs up to 10 steps in order. Each step waits for the one before it.</p>
+<ol>
+<li>Open <span class="ui">pipeline</span> next to <span class="ui">logs</span>, below the floor.</li>
+<li>Pick an agent for step 1 and write its prompt.</li>
+<li>In step 2, write <code>{{prev}}</code> where the output of step 1 should go.</li>
+<li>Add more with <span class="ui">+ step</span>, then click <span class="ui">run</span>.</li>
+</ol>
+<figure><img src="img/pipeline.png" width="710" height="340" alt="A two-step pipeline: a writer drafts a page and an editor checks it" loading="lazy"><figcaption>The writer drafts, then the editor gets the draft through {{prev}}.</figcaption></figure>
+<p>For example, step 1 is “Write the install page for the docs site.” and step 2 is:</p>
+<pre><code>Check this page for mistakes:
+{{prev}}</code></pre>
+<p>If an agent has exited when its turn comes, the pipeline stops and the log says which step failed.</p>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

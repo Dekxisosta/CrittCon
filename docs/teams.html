@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams and goals · agents wiki</title>
+<meta name="description" content="Give a team one goal. Its manager splits the work, collects the results and finishes with a summary.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Teams and goals</h1>
+<p class="lead">Give a team one goal. Its manager splits the work, collects the results and finishes with a summary.</p>
+<h2>Two ways to make a team</h2>
+<h3>From agents you already have</h3>
+<p>Agents with the same team name are a team. Open <span class="ui">teams</span> and choose a manager on the team’s card. The manager needs to be an AI tool such as <code>claude</code>: a plain shell can’t delegate.</p>
+<h3>A ready-made product team</h3>
+<p>This needs Claude Code. In <span class="ui">teams</span>, click <span class="ui">+ new team</span>, enter a name and choose a project folder, or leave it empty to start a new project.</p>
+<figure><img src="img/new-team.png" width="500" height="366" alt="The new team dialog with team name, project folder and account" loading="lazy"><figcaption>Creating a team uses no tokens: everyone sleeps until you give them a goal.</figcaption></figure>
+<ul>
+<li>An existing project must be a Git repository with your files committed. The team starts from that code.</li>
+<li>The manager works on the <code>dev</code> branch. If the project is new, it works in the main folder; otherwise it gets its own copy.</li>
+<li>Every member gets a separate worktree.</li>
+<li>The members and their instructions come from your <a href="templates.html">team template</a>.</li>
+</ul>
+<div class="note warn"><strong>What the team may do on its own</strong><br>Members run in Claude Code’s auto mode, where a safety check decides on commands instead of asking you. They can edit, commit, install packages and run tests. Pushing and reading <code>.env</code> files are blocked by rules. Those rules are guardrails, not a sandbox, so don’t keep anything in the folder that you can’t risk.</div>
+<h2>Give the team a goal</h2>
+<ol>
+<li>Open <span class="ui">teams</span>.</li>
+<li>Ready-made teams only: drop your spec on the card. PDF, Markdown, text, images, CSV, JSON, YAML and HTML work. It is saved in <code>docs/spec</code>.</li>
+<li>Write the goal, or leave it empty to build what the spec describes.</li>
+<li>Click <span class="ui">assign goal</span>.</li>
+</ol>
+<figure><img src="img/teams.png" width="820" height="920" alt="The teams window with a question for you at the top and a card for each team" loading="lazy"><figcaption>Questions for you appear at the top. Each card shows the members, the manager and the goal box.</figcaption></figure>
+<p>A team without a manager also works. Choose <span class="ui">broadcast to all</span> to give everyone the goal, or <span class="ui">first idle member</span> to give it to one agent.</p>
+<h2>Answer questions</h2>
+<p>A member who is unsure asks the manager. The manager asks the secretary, and the secretary asks you. The button then reads <code>teams (1 for you)</code>. Write your answer and it goes straight back to whoever asked.</p>
+<h2>The secretary</h2>
+<p>In <span class="ui">teams</span>, click <span class="ui">create secretary</span>. There is one for the whole console, and it needs Claude Code. After every goal it writes a short report. Click <span class="ui">brief me now</span> to ask for one at any time.</p>
+<p>Open <span class="ui">reports</span> to read them. The <strong>team runs</strong> tab has the details: every task, its result and the manager’s notes.</p>
+<h2>When the work is done</h2>
+<p>A ready-made team merges finished branches into <code>dev</code>. It never touches <code>main</code> and never pushes. Look at the result, then merge it yourself:</p>
+<pre><code>git switch main
+git merge dev</code></pre>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

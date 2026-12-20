@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The floor · agents wiki</title>
+<meta name="description" content="The floor shows who is working, where, and who is free. Teams are on the left and their projects on the right.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>The floor</h1>
+<p class="lead">The floor shows who is working, where, and who is free. Teams are on the left and their projects on the right.</p>
+<figure><img src="img/floor.png" width="710" height="738" alt="The floor with the secretary’s office, team lounges on the left and project rooms on the right" loading="lazy"><figcaption>Each team has a lounge. Pipes connect it to the projects it works in, and light up while work is going on.</figcaption></figure>
+<h2>Read the room</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead>
+<tbody>
+<tr><td>At a desk, screen lit</td><td>Running. The text under its name in the left list says what it is doing.</td></tr>
+<tr><td>On the couch</td><td>Idle and ready for a prompt. Reading, gaming and strolling are only decoration.</td></tr>
+<tr><td>Sleeping (z)</td><td>Its AI tool has not been started yet. It wakes up with its first task.</td></tr>
+<tr><td>Grey, with X eyes</td><td>Exited. Restart it from its stats.</td></tr>
+<tr><td>Racks by the wall</td><td>MCP servers set up for that project, one rack each, up to six.</td></tr>
+</tbody></table></div>
+<h2>Click, right-click and drag</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Do this</th><th scope="col">To</th></tr></thead>
+<tbody>
+<tr><td>Click an agent</td><td>Open its terminal</td></tr>
+<tr><td>Right-click an agent</td><td>Open its stats</td></tr>
+<tr><td><kbd>Shift</kbd> + click an agent</td><td>Choose it as the target of the prompt box</td></tr>
+<tr><td>Drag onto a project room</td><td>Move it to that project. It restarts there with a fresh context.</td></tr>
+<tr><td>Drag onto another lounge</td><td>Change its team</td></tr>
+<tr><td>Click a room’s title</td><td>See the project’s folder, branch, MCP servers and dependencies</td></tr>
+<tr><td>Drop an image on an agent</td><td>Use it as the agent’s icon</td></tr>
+</tbody></table></div>
+<p>Use <span class="ui">+ workspace</span> to add a project folder before anyone works in it. Prefer a plain grid? Switch from <span class="ui">floor</span> to <span class="ui">cards</span>.</p>
+<div class="note"><strong>Moving into a Git project</strong><br>An AI agent you drag onto a Git project gets its own worktree: a separate copy of the repository in <code>&lt;project>-worktrees/&lt;agent></code>. Agents can then work side by side without overwriting each other. The console never deletes these folders.</div>
+<h2>An agent’s stats</h2>
+<figure><img src="img/profile.png" width="860" height="584" alt="An agent’s stats window with model, tokens, tasks and action buttons" loading="lazy"><figcaption>Right-click an agent to open this window.</figcaption></figure>
+<p>You can see its model, tokens, uptime and every prompt it received with the result. The buttons at the top do the following:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">interrupt</span></td><td>Stops the current work, like pressing <kbd>Esc</kbd> and <kbd>Ctrl</kbd> + <kbd>C</kbd></td></tr>
+<tr><td><span class="ui">clear context</span></td><td>Starts a fresh conversation. The agent must be idle.</td></tr>
+<tr><td><span class="ui">move</span></td><td>Restarts it in another folder</td></tr>
+<tr><td><span class="ui">restart</span></td><td>Closes its terminal and starts it again</td></tr>
+<tr><td><span class="ui">kill</span></td><td>Removes the agent from the console</td></tr>
+</tbody></table></div>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

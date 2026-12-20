@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team templates · agents wiki</title>
+<meta name="description" content="Templates decide who is on a new team, which model each member uses, and what they are told to do.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><canvas width="16" height="14" aria-hidden="true"></canvas>agents wiki</a><a href="https://github.com/Dekxisosta/agents-console">GitHub</a></header>
+<div class="wrap">
+<main id="content">
+<h1>Team templates</h1>
+<p class="lead">Templates decide who is on a new team, which model each member uses, and what they are told to do.</p>
+<h2>Make your own copy</h2>
+<p>The console ships with simple examples in <code>templates.example/</code>. Copy them to <code>templates/</code> and edit the copy. In PowerShell, from the console’s folder:</p>
+<pre><code>Copy-Item -Recurse templates.example templates</code></pre>
+<p>Restart the console. It now uses <code>templates/</code>, which Git ignores, so your instructions stay private. If you delete it, the examples are used again after a restart.</p>
+<h2>The files</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><td><code>secretary.md</code></td><td>Instructions for the secretary</td></tr>
+<tr><td><code>lean/team.json</code></td><td>The members, models and allowed commands</td></tr>
+<tr><td><code>lean/_lead.md</code></td><td>Instructions for the manager</td></tr>
+<tr><td><code>lean/_member.md</code></td><td>Instructions shared by every other member</td></tr>
+<tr><td><code>lean/&lt;name>.md</code></td><td>Extra instructions for one member, such as <code>lean/tests.md</code></td></tr>
+</tbody></table></div>
+<h2>Add a member</h2>
+<p>To add a writer, put this in the <code>members</code> list of <code>lean/team.json</code>:</p>
+<pre><code>{ "name": "writer", "title": "documentation writer", "model": "sonnet", "color": "#b8e986" }</code></pre>
+<p>Then create <code>lean/writer.md</code>. The file name must match the member’s name:</p>
+<pre><code>You write the README and the user guide. Check every command by running it.</code></pre>
+<h2>Settings in team.json</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Setting</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>model</code></td><td>The Claude model for that member, such as <code>opus</code>, <code>sonnet</code> or <code>haiku</code></td></tr>
+<tr><td><code>role</code></td><td>Set <code>manager</code> for exactly one member, and leave it out for the others</td></tr>
+<tr><td><code>tools</code></td><td>The Claude Code tools the team can use</td></tr>
+<tr><td><code>allow</code></td><td>Commands that run without a check. Keep this short.</td></tr>
+<tr><td><code>deny</code></td><td>Commands that are always blocked, such as <code>git push</code></td></tr>
+</tbody></table></div>
+<h2>Placeholders</h2>
+<p>These are filled in when the team is created: <code>{{name}}</code>, <code>{{title}}</code>, <code>{{team}}</code>, <code>{{project}}</code>, <code>{{lead}}</code>, <code>{{roster}}</code>, <code>{{specDir}}</code> and <code>{{port}}</code>. The secretary’s file only has <code>{{name}}</code>.</p>
+<div class="note"><strong>Changes apply to new teams</strong><br>Teams you already have keep the instructions they were created with.</div>
+<noscript><p><a href="index.html">All pages</a></p></noscript>
+</main>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>
