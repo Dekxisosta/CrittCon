@@ -1,0 +1,22 @@
+{
+  "name": "agents-console",
+  "version": "1.0.0",
+  "description": "Agent orchestration console with embedded terminals",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^6.0.0",
+    "express": "^5.3.0",
+    "node-pty": "^1.1.0",
+    "ws": "^8.23.4"
+  }
+}

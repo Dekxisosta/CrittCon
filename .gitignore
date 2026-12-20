@@ -1,0 +1,25 @@
+node_modules/
+*.log
+
+# local runtime data (paths, prompts, outputs, images, accounts)
+roster.json
+workspaces.json
+accounts.json
+hooks.json
+history.json
+teams-state.json
+reports/
+crew/
+public/portraits/*
+!public/portraits/.gitkeep
+*.damaged-*
+*.json.tmp
+
+# your own agent instructions; templates.example/ is the shared starting point
+templates/
+
+# secrets and personal settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
