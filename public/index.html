@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>agents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/vendor/font/400.css">
+<link rel="stylesheet" href="/vendor/font/500.css">
+<link rel="stylesheet" href="/vendor/font/700.css">
+<link rel="stylesheet" href="/vendor/xterm/css/xterm.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><canvas id="logo" width="16" height="14"></canvas>agents</div>
+    <div class="hud">
+      <span hidden><b id="cTotal">0</b></span>
+      <span><b id="cWork">0</b> running</span>
+      <span><b id="cIdle">0</b> idle</span>
+      <span><b id="cExit">0</b> exited</span>
+      <span><b id="cDone">0</b> tasks done</span>
+      <button class="btn" id="teamsBtn">teams</button>
+      <button class="btn" id="reportsBtn">reports <span id="reportCount"></span></button>
+      <button class="btn" id="accountsBtn">accounts</button>
+      <button class="btn" id="hooksBtn">hooks <span id="hookCount"></span></button>
+      <span id="clock">00:00:00</span>
+    </div>
+  </header>
+
+  <main>
+    <aside id="roster">
+      <div class="ph"><h2>sessions</h2><small id="rosterCount"></small></div>
+      <div class="list" id="rosterList"></div>
+      <div class="foot"><button class="btn solid" id="spawnBtn">+ spawn agent</button></div>
+    </aside>
+
+    <section id="center">
+      <div id="floor">
+        <div class="ph"><h2>agents</h2><small id="floorHint">click: terminal · right-click: stats · drag: move to a workspace or team</small>
+          <button class="btn" id="addWorkspace">+ workspace</button>
+          <div class="seg" id="viewSeg"><button data-v="floor" class="on">floor</button><button data-v="cards">cards</button></div></div>
+        <div id="floorView"><canvas id="floorCanvas"></canvas><div id="floorTip"></div></div>
+        <div id="cells" hidden></div>
+      </div>
+      <div id="drawer">
+        <div class="seg" id="sideSeg"><button data-v="logs" class="on">logs</button><button data-v="pipeline">pipeline</button></div>
+      <div id="logbox" data-pane="logs">
+        <div class="ph"><h2></h2><button class="icon-btn" id="clearLog">clear</button></div>
+        <div id="log"></div>
+      </div>
+      <div class="block" data-pane="pipeline" hidden>
+        <div class="ph flush"><h2>pipeline</h2><small>{{prev}} = previous step's output</small></div>
+        <div class="row"><input id="pipeName" placeholder="pipeline name" style="flex:1"><button class="btn" id="addStep">+ step</button></div>
+        <div class="steps" id="steps"></div>
+        <div class="row end"><button class="btn solid" id="runPipe">run</button></div>
+        <div class="pipes" id="pipes"></div>
+      </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="deck" class="l1"></div>
+      <div class="block">
+        <div class="ph flush"><h2>prompt</h2><small>ctrl+enter to send</small></div>
+        <select id="target"></select>
+        <div class="seg wide" id="modeSeg"><button data-m="now" class="on">send now</button><button data-m="queue">queue until idle</button></div>
+        <textarea id="prompt" placeholder="Written to stdin of each target session."></textarea>
+        <div class="row end"><button class="btn" id="interruptBtn" title="Sends Esc + Ctrl+C (SIGINT)">interrupt</button><button class="btn solid" id="sendBtn">send</button></div>
+      </div>
+    </aside>
+  </main>
+  <footer><span id="conn">○ disconnected</span><span id="hostTxt"></span></footer>
+</div>
+
+<!-- spawn -->
+<div class="modal" id="spawnModal">
+  <div class="dialog">
+    <h3>spawn agent</h3>
+    <div class="grid2">
+      <label>name<input id="fName"></label>
+      <label>team<input id="fGroup" list="groupList" placeholder="general"><datalist id="groupList"></datalist></label>
+      <label>role<select id="fRole"><option value="worker">worker</option><option value="manager">manager (orchestrates the team)</option><option value="secretary">secretary (reports on managers)</option></select></label>
+      <label class="full">command
+        <div class="presets" id="presets">
+          <button data-c="" class="on">shell</button><button data-c="claude">claude</button><button data-c="claude --dangerously-skip-permissions">claude (skip permissions)</button><button data-c="copilot">copilot</button><button data-c="codex">codex</button><button data-c="gemini">gemini</button>
+        </div>
+        <input id="fCmd" placeholder="(empty = plain shell)">
+      </label>
+      <label class="full">claude account<select id="fAccount"></select></label>
+      <label class="full">cwd<input id="fCwd"></label>
+      <label>project<input id="fProject" placeholder="auto: git root of cwd"></label>
+      <label>color<div class="palette" id="fPalette"></div></label>
+      <label>idle timeout (ms)<input id="fQuiet" type="number" value="3500" min="500" step="500"></label>
+      <label>icon
+        <div class="row"><div class="av big" id="fIconPrev"></div><label class="btn" style="cursor:pointer">upload image<input type="file" id="fIcon" accept="image/*" hidden></label><button class="btn" id="fIconReroll" title="New random critter">reroll</button></div>
+      </label>
+    </div>
+    <div class="row end"><button class="btn" id="cancelSpawn">cancel</button><button class="btn solid" id="confirmSpawn">spawn</button></div>
+  </div>
+</div>
+
+<!-- icon editor -->
+<div class="modal" id="iconModal">
+  <div class="dialog wide">
+    <h3>icon · <span id="icName"></span></h3>
+    <div class="ic-layout">
+      <div>
+        <div class="ic-preview" id="icPreview"><div class="ic-img" id="icImg"></div><div class="ic-guide"></div></div>
+        <label>zoom<input type="range" id="icZoom" min="100" max="400" value="100"></label>
+        <div class="hint">Drag to position. Scroll to zoom.</div>
+      </div>
+      <div class="ic-side">
+        <div class="lab">color</div>
+        <div class="palette" id="icPalette"></div>
+        <div class="lab">critters</div>
+        <div class="ic-critters" id="icCritters"></div>
+        <div class="lab">uploaded images</div>
+        <div class="ic-lib" id="icLib"></div>
+        <div class="drop" id="icDrop">drop an image here, paste with ctrl+v, or <label class="link">browse<input type="file" id="icFile" accept="image/*" hidden></label></div>
+      </div>
+    </div>
+    <div class="row end"><button class="btn" id="icCancel">cancel</button><button class="btn solid" id="icSave">save</button></div>
+  </div>
+</div>
+
+<script src="/vendor/xterm/lib/xterm.js"></script>
+<script src="/vendor/fit/lib/addon-fit.js"></script>
+<!-- project info -->
+<div class="modal" id="projModal">
+  <div class="dialog wide">
+    <div class="row" style="justify-content:space-between"><h3 id="pjName"></h3><div class="row"><button class="btn" id="pjRemove">remove workspace</button><button class="btn" id="pjTarget">send prompt to project</button></div></div>
+    <div class="pj-meta" id="pjMeta"></div>
+    <div class="pj-grid">
+      <div><div class="lab">mcp servers</div><div class="pj-list" id="pjMcp"></div></div>
+      <div><div class="lab">dependencies</div><div class="pj-list" id="pjDeps"></div></div>
+    </div>
+    <div><div class="lab">claude code hooks</div><div class="pj-list" id="pjHooks"></div></div>
+    <div class="row end"><button class="btn" id="pjClose">close</button></div>
+  </div>
+</div>
+
+<!-- hooks -->
+<div class="modal" id="hooksModal">
+  <div class="dialog hooks">
+    <div class="row" style="justify-content:space-between"><h3>hooks</h3><span class="hint" style="margin:0">event → filter → action</span></div>
+    <div class="hk-layout">
+      <div class="hk-left">
+        <div class="hk-list" id="hkList"></div>
+        <button class="btn" id="hkNew">+ new hook</button>
+        <div class="lab" style="margin-top:6px">presets</div>
+        <div class="hk-presets" id="hkPresets"></div>
+      </div>
+      <div class="hk-form" id="hkForm">
+        <div class="grid2">
+          <label>name<input id="hkName"></label>
+          <label class="chk"><input type="checkbox" id="hkEnabled" checked> enabled</label>
+          <label>when<select id="hkEvent"></select></label>
+          <label>for<select id="hkScope"></select></label>
+          <label class="full" id="hkMatchRow">output matches (regex, case-insensitive)<input id="hkMatch" placeholder="error|failed"></label>
+          <label>then<select id="hkAction">
+            <option value="command">run shell command</option><option value="prompt">send prompt to agent</option><option value="webhook">POST webhook</option>
+            <option value="interrupt">interrupt agent</option><option value="restart">restart agent</option><option value="log">write to log</option></select></label>
+          <label>cooldown (ms)<input id="hkCooldown" type="number" min="0" step="500"></label>
+          <label class="full" data-for="prompt interrupt restart">target<select id="hkTarget"></select></label>
+          <label class="full" data-for="command">command<textarea id="hkCommand" placeholder="e.g. npm test   (PowerShell on Windows; event data in $env:HOOK_AGENT, $env:HOOK_OUTPUT …)"></textarea></label>
+          <label class="full" data-for="command">working directory<input id="hkCwd" placeholder="(empty = the agent's cwd)"></label>
+          <label class="full" data-for="prompt log">text<textarea id="hkText" placeholder="Review this output from {{agent}}:
+{{output}}"></textarea></label>
+          <label class="full" data-for="webhook">url<input id="hkUrl" placeholder="https://example.com/hook"></label>
+        </div>
+        <div class="hint" id="hkVars"></div>
+        <div class="row end"><button class="btn" id="hkDelete">delete</button><button class="btn" id="hkTest" title="Run now with the first agent in scope and sample data">test</button><button class="btn solid" id="hkSave">save</button></div>
+      </div>
+    </div>
+    <div class="lab">recent runs</div>
+    <div class="hk-runs" id="hkRuns"></div>
+    <div class="row end"><button class="btn" id="hkClose">close</button></div>
+  </div>
+</div>
+
+<!-- teams -->
+<div class="modal" id="teamsModal">
+  <div class="dialog teams">
+    <div class="row" style="justify-content:space-between"><h3>teams</h3>
+      <div class="row"><span class="lab">secretary</span><select id="tmSecretary" style="width:160px"></select><button class="btn" id="tmSecNew">create secretary</button><button class="btn" id="tmBrief">brief me now</button><button class="btn solid" id="tmNew">+ new team</button></div></div>
+    <div class="hint" style="margin:0">Give a team one goal. With a manager, the manager splits it up and delegates using the <code>team</code> CLI. Without one, the goal is broadcast to every member or sent to the first idle member.</div>
+    <div id="tmQuestions"></div>
+    <div class="tm-list" id="tmList"></div>
+    <div class="row end"><button class="btn" id="tmClose">close</button></div>
+  </div>
+</div>
+
+<div class="modal" id="newTeamModal">
+  <div class="dialog">
+    <h3>new team</h3>
+    <div class="hint" style="margin:0">Creates a manager and the members listed in your team template. They sleep until you give them a goal, so this uses no tokens. Leave the folder empty to start a new project in <code id="ntHome"></code>.</div>
+    <label>team name<input id="ntName" maxlength="14" placeholder="alpha"></label>
+    <label>project folder<input id="ntDir" placeholder="leave empty for a new project"></label>
+    <label>claude account<select id="ntAccount"></select></label>
+    <div class="err" id="ntErr" role="alert"></div>
+    <div class="row end"><button class="btn" id="ntCancel">cancel</button><button class="btn solid" id="ntOk">create team</button></div>
+  </div>
+</div>
+
+<!-- reports -->
+<div class="modal" id="accountsModal">
+  <div class="dialog wide">
+    <div class="row" style="justify-content:space-between"><h3>claude accounts</h3><button class="btn solid" id="acAdd">+ add account</button></div>
+    <div class="hint" style="margin:0">Each account has its own login and settings folder. Choose one per agent when you spawn it, or in its stats.</div>
+    <div id="acList"></div>
+    <div class="row end"><button class="btn" id="acClose">close</button></div>
+  </div>
+</div>
+
+<div class="modal" id="reportsModal">
+  <div class="dialog reports">
+    <div class="row" style="justify-content:space-between"><h3>reports</h3><div class="seg" id="rpSeg"><button data-v="reports" class="on">secretary reports</button><button data-v="runs">team runs</button></div></div>
+    <div class="rp-body" id="rpBody"></div>
+    <div class="row end"><button class="btn" id="rpClose">close</button></div>
+  </div>
+</div>
+
+<!-- agent profile -->
+<div class="modal" id="profileModal">
+  <div class="dialog profile">
+    <div class="pf-head">
+      <div class="av big" id="prAv"></div>
+      <div style="min-width:0;flex:1"><h3 id="prName"></h3><div class="lab" id="prSub"></div></div>
+      <div class="row"><button class="btn solid" id="prTerm">open terminal</button><button class="btn" id="prIcon">icon</button><button class="btn" id="prInt">interrupt</button><button class="btn" id="prClear" title="Start a fresh context">clear context</button><button class="btn" id="prMove" title="Reassign to another project folder">move</button><button class="btn" id="prRestart">restart</button><button class="btn" id="prKill">kill</button></div>
+    </div>
+    <div class="pf-stats" id="prStats"></div>
+    <div class="row" style="justify-content:space-between"><div class="seg" id="prSeg"><button data-v="tasks" class="on">tasks</button><button data-v="log">logs</button><button data-v="live">live output</button></div><span class="lab" id="prCount"></span></div>
+    <div class="pf-body" id="prBody"></div>
+    <div class="row end"><select id="prAccount" title="Claude account" style="width:auto;margin-right:auto"></select><button class="btn" id="prClose">close</button></div>
+  </div>
+</div>
+
+<script src="/ask.js"></script>
+<script src="/app.js"></script>
+<script src="/profile.js"></script>
+<script src="/accounts-ui.js"></script>
+<script src="/teams-ui.js"></script>
+<script src="/hooks-ui.js"></script>
+<script src="/floor.js"></script>
+</body>
+</html>
