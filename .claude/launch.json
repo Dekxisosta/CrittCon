@@ -1,1 +1,7 @@
-{ "version": "0.0.1", "configurations": [ { "name": "nidus", "runtimeExecutable": "node", "runtimeArgs": ["server.js"], "port": 4777 } ] }
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "nidus", "runtimeExecutable": "node", "runtimeArgs": ["server.js"], "port": 4777 },
+    { "name": "wiki", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4780", "--bind", "127.0.0.1", "--directory", "docs"], "port": 4780 }
+  ]
+}
