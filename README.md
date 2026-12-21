@@ -1,4 +1,4 @@
-# agents (name-tbd)
+# CrittCon
 > why is it so hard to name things bro...
 
 A local, black-and-white console for running and orchestrating CLI agents. Each session is a real PTY with an interactive terminal in the browser.
